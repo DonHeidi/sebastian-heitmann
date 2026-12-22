@@ -183,6 +183,15 @@ resource "scaleway_domain_record" "google_site_verification" {
   ttl      = 3600
 }
 
+# OpenAI business profile domain verification (business registration).
+resource "scaleway_domain_record" "openai_business_profile" {
+  dns_zone = var.domain
+  name     = "openai-business-profile"
+  type     = "TXT"
+  data     = "openai-business-profile=KDrXfZv-Cc9-lQyO7JqgjTQV2LGTtAmpDJPlSHznchw"
+  ttl      = 600
+}
+
 # --- Transactional Email (contact.<domain>, the contact-form sender) --------------
 # These mirror what scaleway_tem_domain.mail expects (see the tem_dns_* outputs).
 # DKIM/DMARC reference the TEM resource directly — the key material lives there;

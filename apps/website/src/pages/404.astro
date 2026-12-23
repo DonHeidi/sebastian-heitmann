@@ -1,81 +1,26 @@
 ---
+/**
+ * 404: the address the visitor asked for, cut in pencil. The path is filled
+ * in on load; without script the generic stand-in stays.
+ */
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout locale="en-us" title="404 — Not Found" description="Page not found.">
-    <div class="not-found">
-        <span class="not-found__code">404</span>
-        <div class="not-found__rule"></div>
-        <p class="not-found__message">This page does not exist.</p>
-        <a class="not-found__link" href="/">
-            <span class="not-found__link-text">Back to start</span>
-            <span class="not-found__link-arrow">&rarr;</span>
-        </a>
-    </div>
+    <main class="mx-auto flex min-h-[100dvh] w-full max-w-[80rem] flex-col justify-center px-6 py-16 md:px-10 lg:px-16">
+        <p aria-hidden="true" class="max-w-full overflow-hidden font-mono text-[1.0625rem] text-ellipsis whitespace-nowrap text-graphite md:text-[1.25rem]">
+            <span class="pencil-strike pencil-draw" style="--d: 0.3s" data-missing-path>sebastian-heitmann.dev/this-page</span>
+        </p>
+        <h1 class="mt-8 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.95] font-medium tracking-[-0.035em] text-foreground">
+            This page does not exist.
+        </h1>
+        <p class="mt-6 font-display text-[1.25rem] text-primary italic">Error 404. Cut, or never written.</p>
+        <p class="mt-12">
+            <a class="pencil-link font-display text-[2rem] font-medium tracking-[-0.015em]" href="/">Back to start</a>
+        </p>
+    </main>
 </Layout>
 
-<style>
-    .not-found {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 100dvh;
-        padding: 24px;
-        text-align: center;
-    }
-
-    .not-found__code {
-        font-family: var(--v8-font-display);
-        font-size: clamp(120px, 20vw, 240px);
-        line-height: 0.85;
-        color: var(--v8-text);
-        opacity: 0.15;
-    }
-
-    .not-found__rule {
-        width: 48px;
-        height: 2px;
-        background: var(--v8-accent);
-        margin: 32px 0;
-    }
-
-    .not-found__message {
-        font-family: var(--v8-font-body);
-        font-size: 17px;
-        font-weight: 300;
-        color: var(--v8-text-muted);
-        margin-bottom: 32px;
-    }
-
-    .not-found__link {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--v8-accent);
-        transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .not-found__link:hover {
-        gap: 16px;
-    }
-
-    .not-found__link-text {
-        font-family: var(--v8-font-mono);
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--v8-text);
-    }
-
-    .not-found__link-arrow {
-        font-size: 16px;
-        color: var(--v8-accent);
-        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .not-found__link:hover .not-found__link-arrow {
-        transform: translateX(4px);
-    }
-</style>
+<script>
+    const el = document.querySelector('[data-missing-path]');
+    if (el) el.textContent = `sebastian-heitmann.dev${decodeURIComponent(window.location.pathname)}`;
+</script>

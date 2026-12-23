@@ -8,47 +8,39 @@ export interface FooterProps {
   imprintHref: string;
 }
 
+const socials = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sebastian-heitmann/', icon: <LinkedInIcon size={15} /> },
+  { label: 'GitHub', href: 'https://github.com/DonHeidi', icon: <SiGithub size={15} color="currentColor" /> },
+  { label: 'Bluesky', href: 'https://bsky.app/profile/e2e-developer.bsky.social', icon: <SiBluesky size={15} color="currentColor" /> },
+];
+
+// The last line of the manuscript: plain, small, out of the way.
 export function Footer({ footer, privacyHref, imprintHref }: FooterProps) {
   return (
-    <footer className="mx-auto max-w-[1440px] border-t-2 border-primary p-6 md:py-10 md:px-20">
-      <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-        <span className="flex-1 font-mono text-[11px] text-muted-foreground">{footer.copyright}</span>
-        <div className="flex flex-1 justify-center gap-6">
-          <a href={privacyHref} className="font-mono text-[11px] text-muted-foreground no-underline transition-colors hover:text-foreground">
+    <footer className="mx-auto mt-24 w-full max-w-[80rem] px-6 pt-8 pb-10 md:px-10 lg:px-16">
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-[0.9375rem] text-muted-foreground">
+        <span>{footer.copyright}</span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={privacyHref} className="text-muted-foreground no-underline hover:text-primary">
             {footer.privacyLabel}
           </a>
-          <a href={imprintHref} className="font-mono text-[11px] text-muted-foreground no-underline transition-colors hover:text-foreground">
+          <a href={imprintHref} className="text-muted-foreground no-underline hover:text-primary">
             {footer.imprintLabel}
           </a>
-        </div>
-        <div className="flex flex-1 justify-end gap-4">
-          <a
-            href="https://www.linkedin.com/in/sebastian-heitmann/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="flex items-center text-muted-foreground no-underline transition-colors hover:text-foreground"
-          >
-            <LinkedInIcon size={14} />
-          </a>
-          <a
-            href="https://github.com/DonHeidi"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="flex items-center text-muted-foreground no-underline transition-colors hover:text-foreground"
-          >
-            <SiGithub size={14} color="currentColor" />
-          </a>
-          <a
-            href="https://bsky.app/profile/e2e-developer.bsky.social"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Bluesky"
-            className="flex items-center text-muted-foreground no-underline transition-colors hover:text-foreground"
-          >
-            <SiBluesky size={14} color="currentColor" />
-          </a>
+          <span className="flex items-center gap-4">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="flex items-center p-1 text-muted-foreground no-underline hover:text-primary"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

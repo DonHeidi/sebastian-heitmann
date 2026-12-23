@@ -10,6 +10,9 @@ export const deDe: Strings = {
     logoDot: '.dev',
     cvLabel: 'Lebenslauf',
     cta: 'Kontakt',
+    roleLine: 'Technology Consultant',
+    writingLabel: 'Texte',
+    primaryLabel: 'Hauptnavigation',
     themeToggle: {
       system: 'Systemmodus',
       light: 'Heller Modus',
@@ -29,6 +32,13 @@ export const deDe: Strings = {
     experience: { label: 'Erfahrung', value: '10+ Jahre' },
     projects: { label: 'Projekte', value: '20+ umgesetzt' },
     status: { label: 'Status', value: 'Verf\u00FCgbar' },
+    draft: [
+      'Wir bef\u00E4higen zukunftsorientierte Unternehmen, das volle Potenzial von KI zu entfalten.',
+      'Unsere ganzheitlichen End-to-End-L\u00F6sungen nutzen modernste Technologien, um die digitale Transformation skalierbar voranzutreiben.',
+      'Gemeinsam beschleunigen wir Innovation, optimieren Prozesse und schaffen messbaren Mehrwert entlang Ihrer gesamten Wertsch\u00F6pfungskette.',
+    ],
+    draftNote: 'Streichen. Was \u00E4ndert sich wirklich?',
+    draftSummary: 'Ein Absatz austauschbarer Beratungsprosa, mit Blaustift durchgestrichen.',
   },
   logos: {
     workingWithLabel: 'Aktuelle Zusammenarbeit',
@@ -38,6 +48,12 @@ export const deDe: Strings = {
   },
   capabilities: {
     eyebrow: 'Was ich mache',
+    offersLabel: 'Drei Wege hinein',
+    offers: [
+      { label: 'KI-gest\u00FCtzte Produkte & Prozesse', path: 'ki-prozess-automation', note: 'Vom ersten Prototyp bis zum Prozess, der ohne mich l\u00E4uft.' },
+      { label: 'Technisches Projektmanagement', path: 'technisches-projektmanagement', note: 'F\u00FCr Vorhaben, bei denen eine Person alle F\u00E4den halten muss.' },
+      { label: 'Webentwicklung f\u00FCr lokale Unternehmen', path: 'web-entwicklung', note: 'Feste Pakete f\u00FCr einen Webauftritt, der seine Arbeit macht.' },
+    ],
     categories: [
       {
         title: 'Softwareentwicklung',
@@ -147,6 +163,11 @@ export const deDe: Strings = {
   featuredArticles: {
     label: 'Texte',
     viewAllLabel: 'Alle Artikel',
+  },
+  articlesIndex: {
+    title: 'Artikel',
+    metaTitle: 'Artikel \u2014 Sebastian Heitmann',
+    servicesLabel: 'Leistungen',
   },
   categories: {
     'solopreneurship-career': 'Solopreneurship & Karriere',

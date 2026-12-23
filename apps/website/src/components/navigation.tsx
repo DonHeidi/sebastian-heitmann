@@ -57,34 +57,45 @@ export function Navigation({ nav, languagePicker, locale, currentPath, children 
     active: loc === locale,
   }));
 
+  const home = getRelativeLocaleUrl(locale, '/');
+  const links = [
+    { label: nav.writingLabel, href: getRelativeLocaleUrl(locale, 'articles'), current: rawPagePath.startsWith('/articles') },
+    { label: nav.cvLabel, href: getRelativeLocaleUrl(locale, 'cv'), current: rawPagePath === '/cv' },
+    { label: nav.cta, href: `${home}#contact`, current: false },
+  ];
+
+  // The masthead of the manuscript: who wrote it, on the left; where to go,
+  // on the right. Plain words, no buttons: the pencil underline marks the
+  // page you are on and answers hover.
   return (
-    <nav className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-4 md:flex-nowrap md:gap-0 md:px-20 md:py-7">
-      <a
-        className="w-full text-xs text-muted-foreground transition-colors hover:text-foreground min-[400px]:w-auto md:text-[13px] md:tracking-[0.02em]"
-        href={getRelativeLocaleUrl(locale, '/')}
-      >
-        {nav.logo}
-        {/* The i18n `logoDot` field is unused here too — the old
-            navigation.astro markup hardcoded ".dev" regardless of its
-            value, so this preserves the exact current rendered output. */}
-        <span className="text-primary">.</span>dev
+    <header className="mx-auto flex w-full max-w-[80rem] flex-wrap items-baseline justify-between gap-x-10 gap-y-4 px-6 pt-6 pb-4 md:px-10 md:pt-9 lg:px-16">
+      <a href={home} className="group flex flex-col leading-tight no-underline">
+        <span className="font-display text-[1.1875rem] font-semibold tracking-[-0.01em] text-foreground group-hover:text-primary">
+          Sebastian Heitmann
+        </span>
+        <span className="font-display text-[0.9375rem] text-muted-foreground italic">{nav.roleLine}</span>
       </a>
-      <div className="flex w-full flex-wrap items-center justify-start gap-2.5 min-[400px]:w-auto min-[400px]:flex-nowrap md:gap-4">
-        <LanguagePicker links={languageLinks} label={languagePicker.label} />
-        {children}
-        <a
-          className="border border-border px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-muted-foreground hover:text-foreground"
-          href={getRelativeLocaleUrl(locale, 'cv')}
-        >
-          {nav.cvLabel}
-        </a>
-        <a
-          className="border border-border px-3.5 py-2 font-mono text-[10px] tracking-[0.06em] text-foreground uppercase transition-colors hover:border-primary hover:text-primary md:px-6 md:py-2.5 md:text-xs md:tracking-[0.08em]"
-          href={`${getRelativeLocaleUrl(locale, '/')}#contact`}
-        >
-          {nav.cta}
-        </a>
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+        <nav aria-label={nav.primaryLabel}>
+          <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[1.0625rem]">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={link.current ? 'page' : undefined}
+                  className={link.current ? 'pencil-link' : 'text-foreground no-underline hover:text-primary'}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-4">
+          <LanguagePicker links={languageLinks} label={languagePicker.label} />
+          {children}
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }

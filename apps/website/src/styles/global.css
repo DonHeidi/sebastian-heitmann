@@ -40,7 +40,12 @@
     width: 100%;
     min-height: 100%;
     position: relative;
-    line-height: 1.5;
+    font-family: var(--v8-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    font-variant-numeric: oldstyle-nums proportional-nums;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
@@ -83,87 +88,80 @@
   }
 }
 
-@layer components {
-  /* ------------------------------------------------------------------ */
-  /* Reveal-on-scroll utility, paired with the IntersectionObserver in   */
-  /* Layout.astro's untouched <script> tag. No co-occurring opacity/     */
-  /* transform Tailwind utility classes exist on any `.reveal` element   */
-  /* in the codebase, so `@layer components` does not get outranked.     */
-  /* ------------------------------------------------------------------ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal.revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
+/* ------------------------------------------------------------------ */
+/* Blue Pencil marks. Hand-drawn SVG strokes painted as backgrounds on  */
+/* inline elements; `box-decoration-break: clone` gives every wrapped  */
+/* line fragment its own full stroke, so the marks follow the text at  */
+/* any viewport. Data-URI SVGs cannot read CSS variables, so the       */
+/* pencil colour is baked per theme into --pencil-strike/-underline.   */
+/*   .pencil-strike    the cut (draft paragraph, 404 URL)              */
+/*   .pencil-draw      animates a strike in once, staggered by --d     */
+/*   .pencil-link      links and calls to action: underlined in pencil */
+/* The circle mark is inline SVG (components/pencil.tsx) so it can use */
+/* currentColor.                                                       */
+/* ------------------------------------------------------------------ */
+.light {
+  --pencil-strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231A3BD1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath d='M3 13 C 70 9, 140 16, 210 11 S 340 15, 397 9' stroke-width='3.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M10 16 C 90 13, 170 18, 250 13 S 360 16, 390 12' stroke-width='1.6' opacity='.7' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E");
+  --pencil-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 50 3, 120 8, 198 4' fill='none' stroke='%231A3BD1' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.dark {
+  --pencil-strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%238CA0FF' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath d='M3 13 C 70 9, 140 16, 210 11 S 340 15, 397 9' stroke-width='3.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M10 16 C 90 13, 170 18, 250 13 S 360 16, 390 12' stroke-width='1.6' opacity='.7' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E");
+  --pencil-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 50 3, 120 8, 198 4' fill='none' stroke='%238CA0FF' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-/* ------------------------------------------------------------------ */
-/* Backdrop composition vocabulary (`.bd-*`) for the home-page         */
-/* backdrop moments — see                                              */
-/* docs/superpowers/specs/2026-07-20-backdrop-composition-design.md.   */
-/* These classes DO co-occur with Tailwind utilities on the same       */
-/* elements. That is safe because the utilities                        */
-/* set only geometry (position/size/display) and never the properties  */
-/* declared here, so utilities-beats-components layering cannot bite.  */
-/* ------------------------------------------------------------------ */
 @layer components {
-  .bd-dots {
-    background-image: radial-gradient(circle, var(--v8-dot-color) 1px, transparent 1.5px);
-    background-size: 18px 18px;
-    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 0%, transparent 75%);
+  ::selection {
+    background: var(--v8-accent);
+    color: var(--v8-bg);
   }
 
-  .bd-grid-fine {
-    background-image:
-      linear-gradient(to right, var(--v8-grid-medium) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--v8-grid-medium) 1px, transparent 1px),
-      linear-gradient(to right, var(--v8-grid-fine) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--v8-grid-fine) 1px, transparent 1px);
-    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
-    mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 0%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 0%, transparent 78%);
+  :focus-visible {
+    outline: 2px solid var(--v8-accent);
+    outline-offset: 3px;
   }
 
-  /* full 5cm/1cm/1mm engineering grid, faded toward its top-left —    */
-  /* used as the hero anchor, cropped by the section's bottom-right    */
-  .bd-grid-full {
-    background-image:
-      linear-gradient(to right, var(--v8-grid-major) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--v8-grid-major) 1px, transparent 1px),
-      linear-gradient(to right, var(--v8-grid-medium) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--v8-grid-medium) 1px, transparent 1px),
-      linear-gradient(to right, var(--v8-grid-fine) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--v8-grid-fine) 1px, transparent 1px);
-    background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px, 8px 8px, 8px 8px;
-    mask-image: radial-gradient(ellipse 115% 115% at 100% 100%, black 42%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 115% 115% at 100% 100%, black 42%, transparent 78%);
+  .pencil-strike {
+    background-image: var(--pencil-strike);
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 100% 0.75em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  .bd-stroke-mid   { stroke: var(--v8-text); stroke-width: 1; opacity: 0.16; }
-  .bd-stroke-faint { stroke: var(--v8-text); stroke-width: 1; opacity: 0.09; }
-  .bd-fill-faint   { fill: var(--v8-text); opacity: 0.12; }
-  .bd-node         { stroke: var(--v8-text); stroke-width: 1; fill: none; opacity: 0.2; }
-  .bd-accent-fill  { fill: var(--v8-accent); opacity: 0.85; }
-  .bd-dim-label {
-    fill: var(--v8-text);
-    opacity: 0.35;
-    font-family: var(--v8-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+  .pencil-link {
+    color: inherit;
+    text-decoration: none;
+    background-image: var(--pencil-underline);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.32em;
+    padding-bottom: 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: color 0.15s ease;
+  }
+  .pencil-link:hover {
+    color: var(--v8-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pencil-draw {
+      animation: pencil-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+      animation-delay: var(--d, 0s);
+    }
+    .pencil-after {
+      animation: pencil-after 0.5s ease-out both;
+      animation-delay: var(--d, 0s);
+    }
+  }
+
+  @keyframes pencil-draw {
+    from { background-size: 0% 0.75em; }
+  }
+  @keyframes pencil-after {
+    from { opacity: 0; transform: translateY(4px); }
   }
 }
 

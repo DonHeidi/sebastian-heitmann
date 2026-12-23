@@ -1,0 +1,63 @@
+---
+/**
+ * The articles index, shared by /articles/ and /de-de/articles/. German lists
+ * German translations first and falls back to English originals.
+ */
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Layout from '@/layouts/Layout.astro';
+import { Navigation } from '@/components/navigation';
+import ThemeToggle from '@/components/theme-toggle.astro';
+import { Footer } from '@/components/footer';
+import { ArticleList } from './article-list';
+import { getStrings, getHreflangAlternates, type Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const alternates = getHreflangAlternates('/articles');
+
+const published = await getCollection('articles', ({ data }) => !data.draft);
+const isDe = (id: string) => id.startsWith('de-de/');
+const bareSlug = (id: string) => id.replace(/^de-de\//, '');
+let pool = published.filter(({ id }) => !isDe(id));
+if (locale === 'de-de') {
+  const de = published.filter(({ id }) => isDe(id));
+  const deSlugs = new Set(de.map(({ id }) => bareSlug(id)));
+  pool = [...de, ...pool.filter(({ id }) => !deSlugs.has(id))];
+}
+pool.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+const base = locale === 'de-de' ? '/de-de/articles' : '/articles';
+
+const toItem = async (entry: (typeof pool)[number]) => ({
+  title: entry.data.title,
+  abstract: entry.data.abstract,
+  categoryLabel: s.categories[entry.data.category],
+  publishedAt: entry.data.publishedAt,
+  href: `${base}/${bareSlug(entry.id)}/`,
+  imageSrc: entry.data.headerImage
+    ? (await getImage({ src: entry.data.headerImage, width: 320, height: 240, format: 'webp' })).src
+    : undefined,
+});
+const editorial = await Promise.all(pool.filter((a) => a.data.type !== 'service-description').map(toItem));
+const services = await Promise.all(pool.filter((a) => a.data.type === 'service-description').map(toItem));
+---
+<Layout locale={locale} title={s.articlesIndex.metaTitle} description={s.meta.description} alternates={alternates}>
+  <Navigation nav={s.nav} languagePicker={s.languagePicker} locale={locale} currentPath={Astro.url.pathname}>
+    <ThemeToggle labels={s.nav.themeToggle} />
+  </Navigation>
+  <main>
+    <ArticleList
+      locale={locale}
+      note={s.featuredArticles.label}
+      title={s.articlesIndex.title}
+      articles={editorial}
+      servicesLabel={s.articlesIndex.servicesLabel}
+      services={services}
+    />
+  </main>
+  <Footer footer={s.footer} privacyHref={getRelativeLocaleUrl(locale, 'privacy')} imprintHref={getRelativeLocaleUrl(locale, 'imprint')} />
+</Layout>

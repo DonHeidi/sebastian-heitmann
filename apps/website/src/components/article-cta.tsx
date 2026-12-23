@@ -44,7 +44,7 @@ export function ArticleCta({ cta, socials = [] }: ArticleCtaProps) {
   }
 
   return (
-    <p className="mt-8 font-sans text-[15px] leading-relaxed font-light text-muted-foreground italic">
+    <p className="mt-8 font-sans text-[15px] leading-relaxed text-muted-foreground italic">
       {nodes.map((node, i) =>
         node.kind === 'link' ? (
           <a

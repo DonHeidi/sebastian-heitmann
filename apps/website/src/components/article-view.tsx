@@ -61,7 +61,7 @@ function AuthorshipLine({
   aiTranslated: boolean;
 }) {
   return (
-    <div className="flex flex-wrap gap-1.5 font-mono text-[10px] tracking-[0.08em] text-text-faint uppercase">
+    <div className="flex flex-wrap gap-1.5 text-[0.9375rem] text-text-faint italic">
       {authorship === 'human' && strings.authorship.human}
       {authorship === 'ai-assisted' && strings.authorship.aiAssisted}
       {authorship === 'agent-written' && strings.authorship.agentWritten}
@@ -115,14 +115,14 @@ export function ArticleView({
         </div>
       )}
 
-      <div className="relative isolate z-[2] grid grid-cols-1 gap-0 px-0 pb-[60px] before:pointer-events-none before:absolute before:inset-y-0 before:-z-10 before:opacity-55 before:content-[''] before:[background-image:radial-gradient(circle_at_center,var(--v8-dot-color)_1px,transparent_1.5px)] before:[background-position:0_0] before:[background-size:24px_24px] before:[left:calc(50%_-_50vw)] before:[right:calc(50%_-_50vw)] md:px-20 md:pb-[120px] lg:grid-cols-[1fr_280px] lg:gap-16">
+      <div className="relative isolate z-[2] grid grid-cols-1 gap-0 px-0 pb-[60px] md:px-20 md:pb-[120px] lg:grid-cols-[1fr_280px] lg:gap-16">
         <article
-          className={`min-w-0 border border-[var(--v8-glass-border)] bg-[var(--v8-glass-bg)] px-6 pt-8 pb-9 shadow-[0_1px_0_var(--v8-glass-highlight)_inset,0_30px_80px_-40px_rgba(0,0,0,0.35)] backdrop-blur-[24px] backdrop-saturate-[1.35] max-md:border-x-0 md:px-10 md:pt-10 md:pb-12 lg:col-start-1 lg:px-14 lg:pt-12 lg:pb-14 ${
+          className={`min-w-0 border border-[var(--v8-glass-border)] bg-[var(--v8-glass-bg)] px-6 pt-8 pb-9 shadow-[0_1px_0_var(--v8-border),0_18px_40px_-28px_rgba(0,0,0,0.35)] dark:shadow-[0_1px_0_var(--v8-border)] max-md:border-x-0 md:px-10 md:pt-10 md:pb-12 lg:col-start-1 lg:px-14 lg:pt-12 lg:pb-14 ${
             hasHero ? '-mt-16 md:-mt-[120px] lg:-mt-[220px]' : 'mt-6 md:mt-10 lg:mt-[60px]'
           }`}
         >
           <header
-            className={`relative mb-14 border-b border-[var(--v8-glass-border)] pb-8 [text-shadow:1px_1px_0_rgba(255,255,255,0.7)] dark:[text-shadow:1px_1px_0_rgba(0,0,0,0.9)] ${
+            className={`relative mb-14 border-b border-[var(--v8-glass-border)] pb-8 ${
               detailImage ? 'min-h-[272px]' : ''
             } ${hasHero ? 'pt-2 lg:pt-0' : 'pt-4'}`}
           >
@@ -141,30 +141,22 @@ export function ArticleView({
             )}
             <div className="flex flex-col gap-3 pr-0 lg:pr-20">
               {series && showSeries && (
-                <p className="mb-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
-                  {series.name} &middot; {strings.seriesPartPrefix} {series.part} {strings.seriesPartOf}{' '}
+                <p className="mb-1 text-[0.9375rem] text-muted-foreground italic">
+                  {series.name}, {strings.seriesPartPrefix} {series.part} {strings.seriesPartOf}{' '}
                   {seriesParts.length}
                 </p>
               )}
-              <p className="mb-1 inline-flex items-center gap-3.5 font-mono text-xs tracking-[0.14em] text-primary uppercase before:h-0.5 before:w-14 before:bg-primary before:content-['']">
+              <p className="mb-1 inline-flex items-center gap-3.5 text-[0.9375rem] text-primary italic">
                 {categoryLabel}
               </p>
-              <h1 className="font-display text-[clamp(36px,5vw,56px)] leading-[1.05] font-normal text-foreground">
+              <h1 className="font-display text-[clamp(36px,5vw,60px)] leading-[1.02] font-medium tracking-[-0.025em] text-foreground">
                 {title}
               </h1>
               {subline && (
-                <p className="text-lg leading-[1.5] font-light text-text-secondary">{subline}</p>
+                <p className="text-lg leading-[1.5] text-text-secondary">{subline}</p>
               )}
-              <p className="mt-6 flex items-center gap-2.5 border-t border-border pt-5 font-mono text-xs tracking-[0.04em] text-muted-foreground">
-                <time dateTime={publishedISO} className="font-mono text-xs text-muted-foreground">
-                  {publishedDate}
-                </time>
-                <span aria-hidden="true" className="text-text-faint">
-                  &middot;
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  {readingMinutes} {strings.readingTimeSuffix}
-                </span>
+              <p className="mt-6 border-t border-border pt-5 text-[0.9375rem] text-muted-foreground italic">
+                <time dateTime={publishedISO}>{publishedDate}</time>, {readingMinutes} {strings.readingTimeSuffix}
               </p>
             </div>
           </header>
@@ -186,7 +178,7 @@ export function ArticleView({
           </div>
 
           <div
-            className="max-w-none font-sans text-[17px] leading-[1.7] font-light text-text-secondary md:max-w-[53ch] md:text-2xl
+            className="max-w-none font-sans text-[17px] leading-[1.7] text-text-secondary md:max-w-[53ch] md:text-2xl
               [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-[3px]
               [&_blockquote]:my-6 [&_blockquote]:border-l-[3px] [&_blockquote]:border-primary [&_blockquote]:pl-5 [&_blockquote]:text-muted-foreground [&_blockquote]:italic
               [&_code]:rounded-[2px] [&_code]:bg-surface [&_code]:px-[0.35em] [&_code]:py-[0.1em] [&_code]:font-mono [&_code]:text-[0.9em]
@@ -210,7 +202,7 @@ export function ArticleView({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase before:text-primary before:content-['+_']"
+                  className="text-[0.9375rem] text-muted-foreground before:text-primary before:content-['+_'] italic"
                 >
                   {tag}
                 </span>
@@ -221,7 +213,7 @@ export function ArticleView({
           {series && showSeries && (
             <nav aria-label={strings.seriesNavLabel} className="mt-14 border-t border-foreground pt-7">
               <div className="mb-5 flex flex-col gap-1.5">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+                <span className="text-[0.9375rem] text-muted-foreground italic">
                   {strings.seriesOverline}
                 </span>
                 <span className="font-display text-xl leading-[1.2] text-foreground">{series.name}</span>
@@ -233,7 +225,7 @@ export function ArticleView({
                     className="flex items-baseline gap-4 border-b border-border py-2.5 last:border-b-0"
                   >
                     <span
-                      className={`shrink-0 font-mono text-[11px] tracking-[0.04em] ${
+                      className={`shrink-0 text-[0.9375rem] italic ${
                         part.slug === currentSlug ? 'text-primary' : 'text-muted-foreground'
                       }`}
                     >
@@ -278,7 +270,7 @@ export function ArticleView({
           <div className="mt-8">
             <a
               href={backToAllHref}
-              className="font-mono text-xs tracking-[0.05em] text-primary no-underline transition-opacity hover:opacity-70"
+              className="pencil-link text-[1.0625rem]"
             >
               &larr; {strings.backToAll}
             </a>
@@ -298,7 +290,7 @@ export function ArticleView({
               avatarSrc={author.avatarSrc}
               email={author.email}
               socials={author.socials}
-              className="bg-[var(--v8-glass-bg)] shadow-[0_1px_0_var(--v8-glass-highlight)_inset,0_30px_80px_-40px_rgba(0,0,0,0.35)] backdrop-blur-[24px] backdrop-saturate-[1.35]"
+              className="bg-[var(--v8-glass-bg)] shadow-[0_1px_0_var(--v8-border),0_18px_40px_-28px_rgba(0,0,0,0.35)] dark:shadow-[0_1px_0_var(--v8-border)]"
             />
           )}
           <AuthorshipLine strings={strings} authorship={authorship} aiTranslated={aiTranslated} />

@@ -36,7 +36,8 @@ const resolvedOgImage = ogImage ?? (ogType === 'website' ? `${siteOrigin}/og-ima
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
         <link rel="apple-touch-icon" href="/favicon.svg">
-        <meta name="theme-color" content="#0C0C0C">
+        <meta name="theme-color" content="#F3F4F1" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0D1120" media="(prefers-color-scheme: dark)">
         <meta name="msvalidate.01" content="82A8C82185820A956EE3068BCC6E5DD0">
         <title>{title}</title>
         <meta name="description" content={description}>
@@ -52,9 +53,7 @@ const resolvedOgImage = ogImage ?? (ogType === 'website' ? `${siteOrigin}/og-ima
         <meta name="twitter:title" content={title}>
         <meta name="twitter:description" content={description}>
         {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
-        <link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
         {alternates.map(alt => (
             <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
         ))}
@@ -121,17 +120,3 @@ const resolvedOgImage = ogImage ?? (ogType === 'website' ? `${siteOrigin}/og-ima
     </body>
 </html>
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    });
-</script>

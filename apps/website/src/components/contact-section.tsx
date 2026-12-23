@@ -1,51 +1,41 @@
-import { Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { Strings } from '@/i18n/types';
-import { ContactOrbitalMoment } from './backdrop/contact-orbital-moment';
+import { Sheet } from './pencil';
 
 export interface ContactSectionProps {
   contact: Pick<Strings['contact'], 'headline' | 'intro'>;
   /**
-   * The hydrated `<ContactForm client:visible ...>` island, rendered by the
-   * calling `.astro` page and passed in as children — mirrors the
-   * Navigation/ThemeToggle pattern (see navigation.tsx): Astro only
-   * hydrates islands it renders directly, so a `<ContactForm>` imported and
-   * rendered from inside this (static) component would never become
-   * interactive.
+   * The contact form (contact-form.astro), rendered by the calling `.astro`
+   * page and passed in as children: a React component cannot render an
+   * .astro component (same pattern as Navigation/ThemeToggle).
    */
   children?: ReactNode;
-  /**
-   * Renders the orbital backdrop moment. Opt-in because this section is shared
-   * with the service pages, while the backdrop composition is scoped to the
-   * home page (see docs/superpowers/specs/2026-07-20-backdrop-composition-design.md).
-   */
-  showBackdropMoment?: boolean;
 }
 
-export function ContactSection({ contact, children, showBackdropMoment = false }: ContactSectionProps) {
-  const headlineLines = contact.headline.split('\n');
-
+/*
+ * The one raised surface on the site: a fresh sheet for the visitor to write
+ * on, laid over the manuscript. Shared by the home page and the service pages.
+ */
+export function ContactSection({ contact, children }: ContactSectionProps) {
   return (
-    <section id="contact" className="relative isolate bg-surface-alt px-6 py-[60px] md:px-12 md:py-20 lg:px-20 lg:py-[120px]">
-      {showBackdropMoment && <ContactOrbitalMoment />}
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-6">
-          <h2 className="font-display text-[clamp(48px,8vw,80px)] leading-[0.9] tracking-[-0.02em] text-foreground lg:text-[clamp(64px,8vw,120px)]">
-            {headlineLines.map((line, index) => (
-              // Mirrors the old `set:html={headline.replace(/\n/g, '<br/>')}` —
-              // done via React children instead of dangerouslySetInnerHTML.
-              <Fragment key={index}>
-                {index > 0 && <br />}
-                {line}
-              </Fragment>
-            ))}
+    <Sheet className="mt-28 scroll-mt-8 md:mt-36" as="div">
+      <section
+        id="contact"
+        aria-labelledby="contact-headline"
+        className="grid scroll-mt-8 grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]"
+      >
+        <div className="hidden lg:block" aria-hidden="true" />
+        <div className="bg-surface px-6 py-10 shadow-[0_1px_0_var(--v8-border),0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:px-10 md:px-14 md:py-14 dark:shadow-[0_1px_0_var(--v8-border)]">
+          <h2
+            id="contact-headline"
+            className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.025em] text-foreground"
+          >
+            {contact.headline.replace(/\n/g, ' ')}
           </h2>
-          <p className="max-w-[400px] font-sans text-[15px] leading-relaxed font-light text-muted-foreground">
-            {contact.intro}
-          </p>
+          <p className="mt-5 max-w-[34rem] text-[1.1875rem] leading-[1.55] text-text-secondary">{contact.intro}</p>
+          <div className="mt-10 max-w-[40rem]">{children}</div>
         </div>
-
-        <div className="flex flex-col gap-6">{children}</div>
-      </div>
-    </section>
+      </section>
+    </Sheet>
   );
 }

@@ -14,7 +14,7 @@ export function CvHighlight({ highlight }: CvHighlightProps) {
 
   return (
     <li
-      className={`cv-highlight ${dashBullet} pl-4 font-sans text-[15px] leading-[1.6] font-light text-text-dim`}
+      className={`cv-highlight ${dashBullet} pl-4 font-sans text-[15px] leading-[1.6] text-text-dim`}
     >
       <strong className="cv-highlight__lead font-medium text-foreground">
         {lead}

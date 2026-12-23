@@ -30,6 +30,11 @@ export interface Strings {
     logoDot: string;
     cvLabel: string;
     cta: string;
+    /** Masthead line under the name. */
+    roleLine: string;
+    writingLabel: string;
+    /** aria-label of the masthead's <nav>. */
+    primaryLabel: string;
     themeToggle: {
       system: string;
       light: string;
@@ -49,6 +54,12 @@ export interface Strings {
     experience: { label: string; value: string };
     projects: { label: string; value: string };
     status: { label: string; value: string };
+    /** The struck draft: generic consultancy copy, one sentence per entry. Decorative (aria-hidden). */
+    draft: string[];
+    /** Pencil note in the margin beside the struck draft. */
+    draftNote: string;
+    /** Screen-reader stand-in for the struck draft. */
+    draftSummary: string;
   };
   logos: {
     workingWithLabel: string;
@@ -58,6 +69,9 @@ export interface Strings {
   };
   capabilities: {
     eyebrow: string;
+    offersLabel: string;
+    /** The three focused service pages; `path` is locale-relative. */
+    offers: Array<{ label: string; path: string; note: string }>;
     categories: Array<{
       title: string;
       items: string[];
@@ -110,6 +124,11 @@ export interface Strings {
   featuredArticles: {
     label: string;
     viewAllLabel: string;
+  };
+  articlesIndex: {
+    title: string;
+    metaTitle: string;
+    servicesLabel: string;
   };
   categories: {
     'solopreneurship-career': string;

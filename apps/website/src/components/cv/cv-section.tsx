@@ -59,7 +59,7 @@ export function CvSection({ cv }: CvSectionProps) {
             </span>
           </button>
         </div>
-        <p className="cv-summary mt-8 max-w-[860px] border-t border-border pt-6 font-sans text-[18px] leading-[1.65] font-light text-text-secondary">
+        <p className="cv-summary mt-8 max-w-[860px] border-t border-border pt-6 font-sans text-[18px] leading-[1.65] text-text-secondary">
           {cv.summary}
         </p>
       </header>
@@ -119,7 +119,7 @@ export function CvSection({ cv }: CvSectionProps) {
           </div>
         </CvRow>
         <CvRow side={<GroupLabel>{cv.softSkillsLabel}</GroupLabel>}>
-          <p className="cv-plain-list font-sans text-[15px] leading-[1.6] font-light text-text-secondary">
+          <p className="cv-plain-list font-sans text-[15px] leading-[1.6] text-text-secondary">
             {cv.softSkills.join(' · ')}
           </p>
         </CvRow>
@@ -137,7 +137,7 @@ export function CvSection({ cv }: CvSectionProps) {
               <div className="cv-edu__institution mt-0.5 font-mono text-[10px] tracking-[0.14em] text-primary uppercase">
                 {entry.institution}
               </div>
-              <p className="cv-edu__desc mt-1 font-sans text-[14px] leading-[1.55] font-light text-text-dim">
+              <p className="cv-edu__desc mt-1 font-sans text-[14px] leading-[1.55] text-text-dim">
                 {entry.description}
               </p>
             </div>
@@ -180,7 +180,7 @@ export function CvSection({ cv }: CvSectionProps) {
             {cv.communityActivities.map((activity) => (
               <li
                 key={activity}
-                className="cv-activity relative pl-4 font-sans text-[15px] leading-[1.6] font-light text-text-dim before:absolute before:top-[10px] before:left-0 before:h-[2px] before:w-[5px] before:bg-primary before:content-['']"
+                className="cv-activity relative pl-4 font-sans text-[15px] leading-[1.6] text-text-dim before:absolute before:top-[10px] before:left-0 before:h-[2px] before:w-[5px] before:bg-primary before:content-['']"
               >
                 {activity}
               </li>
@@ -193,7 +193,7 @@ export function CvSection({ cv }: CvSectionProps) {
       <SectionLabel>{cv.interestsLabel}</SectionLabel>
       <div className="cv-interests reveal">
         <CvRow side="">
-          <p className="cv-plain-list font-sans text-[15px] leading-[1.6] font-light text-text-secondary">
+          <p className="cv-plain-list font-sans text-[15px] leading-[1.6] text-text-secondary">
             {cv.interests.join(' · ')}
           </p>
         </CvRow>

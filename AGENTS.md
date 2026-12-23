@@ -21,7 +21,7 @@ docs/                 # Shared project documentation
 - **Runtime/Package Manager:** Bun (managed via mise) with workspaces
 - **Toolchain:** mise pins `bun`, `terraform`, `scaleway` (the `scw` CLI), `aws`, and `jq` — run `mise install`. The mail-service build also needs system **`zip`** (preinstalled on macOS; `sudo apt install zip` on Debian/Ubuntu/WSL).
 - **Secrets:** [varlock](https://varlock.dev) (`.env.schema` per workspace) + [Proton Pass](https://protonpass.github.io/pass-cli/) via `@varlock/proton-pass-plugin`
-- **Website:** Astro 7, Tailwind v4 + shadcn (--v8-asterisk design system), React/TSX as build-time templating only (no client-side React), TypeScript
+- **Website:** Astro 7, Tailwind v4, Blue Pencil identity (see below), React/TSX as build-time templating only (no client-side React), TypeScript
 - **Mail Service:** TypeScript, Scaleway Transactional Email API
 - **Infrastructure:** Terraform (Scaleway provider ~> 2.0)
 
@@ -77,7 +77,7 @@ bun run build                        # Bundle for deployment
 
 ## Website (`apps/website/`)
 
-Astro-based personal portfolio/fractional CTO landing page. Precision Swiss design with light/dark mode and multi-locale support (en-us, de-de).
+Astro-based Technology Consultant landing page (the portfolio is `.rocks`). Blue Pencil identity: the site is a manuscript under edit. Light (paper) and dark (carbon) themes, multi-locale (en-us, de-de).
 
 ### Website Structure
 
@@ -88,9 +88,9 @@ apps/website/
 │   ├── layouts/Layout.astro     # Shared HTML shell, head, theme, hreflang
 │   ├── pages/                   # Locale-prefixed page routes
 │   ├── components/              # All accept strings as props
-│   ├── content/cases/           # Case studies per locale
+│   ├── content/articles/        # Articles (de-de/ holds translations)
 │   └── assets/                  # Images
-├── public/fonts/                # Self-hosted IBM Plex Mono
+├── public/fonts/                # Self-hosted Newsreader + IBM Plex Mono
 ├── astro.config.mjs
 └── package.json
 ```
@@ -104,33 +104,37 @@ apps/website/
 
 - UI strings in `src/i18n/{locale}.ts` — typed with shared `Strings` interface
 - Components receive string sections as props
-- Case studies in `src/content/cases/{locale}/`
+- Articles in `src/content/articles/` (English) and `src/content/articles/de-de/` (German translations, same slug)
+- Home and articles index are shared components (`components/home/home-page.astro`, `components/articles/articles-index.astro`); the locale page files only pass `locale`
 - First-visit redirect detects `navigator.language`, redirects once (localStorage)
-- Language picker: inline segmented control (US/DE)
+- Language picker: EN/DE text links in the masthead
 
 ### Fonts
 
-Instrument Serif (display), DM Sans (body) via Google Fonts; IBM Plex Mono (mono) self-hosted.
+Newsreader (variable, opsz 6 to 72) carries the voice at every size; IBM Plex Mono is reserved for the typed machine draft. Both self-hosted in `public/fonts/` (Newsreader OFL licence alongside).
 
 ### Image Handling Gotchas
 
 - Reference image URLs through `getImage()` from `astro:assets`, not `ImageMetadata.src`. Using `.src` directly (e.g. for OG meta, JSON-LD) forces Astro to emit the original source file (often multi-MB PNGs) to `dist/_astro/`.
 - Astro's content-collection `image()` schema imports every referenced asset via Vite, which emits the source file even when only transformed variants (webp/jpg) are actually referenced in HTML. `scripts/deploy-website.sh` prunes these orphans before upload by cross-referencing every file in `dist/_astro/` against URLs appearing in emitted HTML/CSS/JS.
 
-### Design System
+### Design System: Blue Pencil
 
-- **Light/dark mode:** `html.dark` / `html.light` class, three-option toggle (system/light/dark)
-- **CSS custom properties:** `--v8-bg`, `--v8-text`, `--v8-accent`, `--v8-border`, `--v8-font-display`, `--v8-font-body`, `--v8-font-mono`
-- **Dark accent:** #FF3B00, **Light accent:** #B82A00
-- Responsive breakpoints: 1440px, 1024px, 768px, 375px
+Spec: `docs/superpowers/specs/2026-12-23-dev-reimagined-design.md`. To blue-pencil a text is to edit it by cutting; the site is a manuscript under edit.
+
+- **Themes:** `html.light` (paper `#F3F4F1`, ink `#000`) and `html.dark` (carbon `#0D1120`, ink `#ECEEF4`), three-option toggle (system/light/dark)
+- **One mark colour, the pencil:** `--v8-accent` (`#1A3BD1` light, `#8CA0FF` dark); `--v8-graphite` is the typed draft. The `--v8-*` token names are plumbing kept from v8-asterisk; the values are Blue Pencil
+- **Marks:** `.pencil-strike`, `.pencil-draw`, `.pencil-link` in `global.css` (background SVGs with `box-decoration-break: clone`, colour baked per theme); `<Circled>` in `components/pencil.tsx`
+- **Layout:** `Sheet` (container), `Passage` / `Section` (margin note on the left as the heading, content on the right; stacked below 1024px). Service pages use `components/service/kit.tsx`
+- **Rules:** no all-caps or mono labels, no cards or rounded corners, no scroll reveals; one animation (the hero strike). Exclusions and alternatives are struck, not hidden
 
 ---
 
 ## Rocks (`apps/rocks/`)
 
 A second portfolio site (case studies + projects, bilingual en-us/de-de) at
-`sebastian-heitmann.rocks`, built on the same Astro 7 + `--v8-asterisk` design
-system as `apps/website/`. Its punk adaptation of that system is named
+`sebastian-heitmann.rocks`, built on Astro 7 and the `--v8-asterisk` design
+system (which `apps/website/` used until Blue Pencil replaced it). Its punk adaptation of that system is named
 **v8-wildcard** (naming only — tokens and classes keep their `--v8-*` names). It has no contact form: the contact call to action
 relays to `.dev`. Blog teasers are a curated data file
 (`src/data/blog-teasers.ts`) linking out to `.dev` articles rather than
@@ -281,7 +285,7 @@ Uses conventional commits:
 
 ### Component Patterns
 
-- All components use `--v8-*` CSS custom properties that adapt to light/dark mode
+- All components use the `--v8-*` CSS custom properties (Blue Pencil values) that adapt to light/dark mode
 - Components accept typed string props — no hardcoded user-visible text
-- Components are `.tsx`, styled with Tailwind utilities — there are no `<style>` blocks and no SCSS. Decorative CSS that utilities cannot express (grain overlays, the `.bd-*` backdrop vocabulary, the reveal animation) lives in `src/styles/global.css` under `@layer components`, documented in place
-- **No React ships to the client.** React/TSX is a build-time templating layer only: components render to static HTML and there are no `client:*` directives anywhere. Interactive components (`theme-toggle.astro`, `contact-form.astro`) are `.astro` files whose markup lifts the design-system classes verbatim and whose behavior lives in a colocated `<script>` (plain TypeScript, bundled by Astro). The shadcn/React components in the v8-asterisk registry are for other projects — do not reintroduce them as hydrated islands here
+- Components are `.tsx`, styled with Tailwind utilities — there are no `<style>` blocks and no SCSS. Decorative CSS that utilities cannot express (the pencil marks, the grain overlay) lives in `src/styles/global.css` under `@layer components`, documented in place
+- **No React ships to the client.** React/TSX is a build-time templating layer only: components render to static HTML and there are no `client:*` directives anywhere. Interactive components (`theme-toggle.astro`, `contact-form.astro`) are `.astro` files whose markup lifts the design-system classes verbatim and whose behavior lives in a colocated `<script>` (plain TypeScript, bundled by Astro). The shadcn/React components in the v8-asterisk registry are for other projects (and `.rocks`); do not reintroduce them here

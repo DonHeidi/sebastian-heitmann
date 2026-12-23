@@ -71,7 +71,7 @@ export function AuthorCard({
       </p>
       <p
         className={cn(
-          'font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase',
+          'text-[0.9375rem] text-muted-foreground italic',
           compactOnMobile && 'max-md:self-start max-md:text-[10px]'
         )}
       >
@@ -79,7 +79,7 @@ export function AuthorCard({
       </p>
       <p
         className={cn(
-          'text-sm leading-relaxed font-light text-text-secondary',
+          'text-sm leading-relaxed text-text-secondary',
           compactOnMobile && 'max-md:hidden'
         )}
       >

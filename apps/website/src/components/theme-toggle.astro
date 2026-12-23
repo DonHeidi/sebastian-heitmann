@@ -1,19 +1,18 @@
 ---
 /**
- * Vanilla replacement for the former React ThemeToggle island — the site ships
- * no React to the client (design goal; the v8-asterisk React components are for
- * other projects). Markup and classes are lifted verbatim from the shadcn
- * ToggleGroup render so the control stays pixel-identical; behavior lives in
- * the colocated script below, following the APG radio-group pattern.
+ * Theme control (system / paper / carbon). The site ships no React to the
+ * client; behavior lives in the colocated script below, following the APG
+ * radio-group pattern.
  */
 interface Props {
   labels: { system: string; light: string; dark: string };
 }
 const { labels } = Astro.props;
 
+// Three quiet glyphs; the active one takes the pencil colour.
 const itemClasses =
-  "inline-flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-transparent w-auto shrink-0 focus:z-10 focus-visible:z-10 data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none h-auto min-w-0 rounded-none px-2 py-1.5 text-muted-foreground hover:bg-transparent hover:text-primary data-[state=on]:bg-surface data-[state=on]:text-primary";
-const dividedItemClasses = `${itemClasses} border-l border-border`;
+  "inline-flex items-center justify-center p-1 text-muted-foreground outline-none transition-colors hover:text-primary data-[state=on]:text-primary [&_svg]:pointer-events-none [&_svg]:shrink-0";
+const dividedItemClasses = itemClasses;
 ---
 
 <!-- Static render selects 'system': the stored preference can't be known until
@@ -25,8 +24,7 @@ const dividedItemClasses = `${itemClasses} border-l border-border`;
   aria-label="Theme"
   data-slot="toggle-group"
   data-spacing="0"
-  style="--gap:0"
-  class="group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-none border border-border bg-transparent p-0 shadow-none"
+  class="flex w-fit items-center gap-1"
 >
   <button
     type="button"

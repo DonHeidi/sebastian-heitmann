@@ -1,0 +1,84 @@
+---
+/**
+ * The home page, shared by `/` and `/de-de/`: the manuscript under edit.
+ * See docs/superpowers/specs/2026-12-23-dev-reimagined-design.md.
+ */
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Layout from '@/layouts/Layout.astro';
+import { Navigation } from '@/components/navigation';
+import ThemeToggle from '@/components/theme-toggle.astro';
+import ContactForm from '@/components/contact-form.astro';
+import { ContactSection } from '@/components/contact-section';
+import { Footer } from '@/components/footer';
+import { Sheet } from '@/components/pencil';
+import { TheEdit } from './the-edit';
+import {
+    SituationsPassage,
+    ResultsPassage,
+    PracticePassage,
+    PreviouslyPassage,
+    WritingPassage,
+    type WritingItem,
+} from './home-passages';
+import picture from '@/assets/fb.jpg';
+import { getStrings, getHreflangAlternates, type Locale } from '@/i18n/utils';
+
+interface Props {
+    locale: Locale;
+}
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const alternates = getHreflangAlternates('/');
+const mailEndpoint = import.meta.env.PUBLIC_MAIL_ENDPOINT || '';
+
+const heroPhoto = await getImage({ src: picture, width: 256, height: 256 });
+
+// Articles: German pages prefer the German translation of a slug and fall back
+// to the English original; English pages list English only.
+const published = await getCollection('articles', ({ data }) => !data.draft);
+const isDe = (id: string) => id.startsWith('de-de/');
+const bareSlug = (id: string) => id.replace(/^de-de\//, '');
+let pool = published.filter(({ id }) => !isDe(id));
+if (locale === 'de-de') {
+    const de = published.filter(({ id }) => isDe(id));
+    const deSlugs = new Set(de.map(({ id }) => bareSlug(id)));
+    pool = [...de, ...pool.filter(({ id }) => !deSlugs.has(id))];
+}
+const articlesBase = locale === 'de-de' ? '/de-de/articles' : '/articles';
+const writing: WritingItem[] = pool
+    .filter(({ data }) => data.displayFrontpage)
+    .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+    .slice(0, 3)
+    .map((entry) => ({
+        title: entry.data.title,
+        abstract: entry.data.abstract,
+        categoryLabel: s.categories[entry.data.category],
+        publishedAt: entry.data.publishedAt,
+        href: `${articlesBase}/${bareSlug(entry.id)}/`,
+    }));
+
+const offers = s.capabilities.offers.map((o) => ({ label: o.label, note: o.note, href: getRelativeLocaleUrl(locale, o.path) }));
+---
+<Layout locale={locale} title={s.meta.title} description={s.meta.description} alternates={alternates} includeRedirectScript={locale === 'en-us'}>
+    <Navigation nav={s.nav} languagePicker={s.languagePicker} locale={locale} currentPath={Astro.url.pathname}>
+        <ThemeToggle labels={s.nav.themeToggle} />
+    </Navigation>
+    <main>
+        <Sheet>
+            <TheEdit hero={s.hero} contactHref="#contact" photo={{ src: heroPhoto.src, width: Number(heroPhoto.attributes.width), height: Number(heroPhoto.attributes.height) }} />
+            <div class="mt-32 flex flex-col gap-28 md:mt-40 md:gap-36">
+                <SituationsPassage situations={s.situations} />
+                <ResultsPassage proof={s.proof} />
+                <PracticePassage capabilities={s.capabilities} proof={s.proof} offers={offers} />
+                <PreviouslyPassage logos={s.logos} locale={locale} />
+                <WritingPassage strings={s.featuredArticles} articles={writing} locale={locale} viewAllHref={getRelativeLocaleUrl(locale, 'articles')} totalCount={pool.length} />
+            </div>
+        </Sheet>
+        <ContactSection contact={s.contact}>
+            <ContactForm strings={s.contact} endpoint={mailEndpoint} />
+        </ContactSection>
+    </main>
+    <Footer footer={s.footer} privacyHref={getRelativeLocaleUrl(locale, 'privacy')} imprintHref={getRelativeLocaleUrl(locale, 'imprint')} />
+</Layout>

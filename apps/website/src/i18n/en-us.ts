@@ -10,6 +10,9 @@ export const enUs: Strings = {
     logoDot: '.dev',
     cvLabel: 'CV',
     cta: 'Contact',
+    roleLine: 'Technology Consultant',
+    writingLabel: 'Writing',
+    primaryLabel: 'Main',
     themeToggle: {
       system: 'System theme',
       light: 'Light theme',
@@ -29,6 +32,13 @@ export const enUs: Strings = {
     experience: { label: 'Experience', value: '10+ years' },
     projects: { label: 'Projects', value: '20+ delivered' },
     status: { label: 'Status', value: 'Available' },
+    draft: [
+      'We empower forward-thinking organizations to unlock the full potential of AI.',
+      'Our end-to-end solutions leverage cutting-edge technology to drive digital transformation at scale.',
+      'Partner with us to accelerate innovation, streamline operations and deliver measurable value across your entire value chain.',
+    ],
+    draftNote: 'Cut. What actually changes?',
+    draftSummary: 'A paragraph of generic consultancy copy, struck through in blue pencil.',
   },
   logos: {
     workingWithLabel: 'Working with',
@@ -38,6 +48,12 @@ export const enUs: Strings = {
   },
   capabilities: {
     eyebrow: 'What I do',
+    offersLabel: 'Three ways in',
+    offers: [
+      { label: 'AI-powered products & processes', path: 'ai-process-automation', note: 'From the first prototype to a process that runs without me.' },
+      { label: 'Technical project management', path: 'technical-project-management', note: 'For initiatives that need one person holding all the threads.' },
+      { label: 'Web development for local businesses', path: 'web-development', note: 'Fixed packages for a web presence that does its job.' },
+    ],
     categories: [
       {
         title: 'Software Development',

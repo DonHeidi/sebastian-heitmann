@@ -20,14 +20,14 @@ export interface LanguagePickerProps {
 // to a React island.
 export function LanguagePicker({ links, label }: LanguagePickerProps) {
   return (
-    <div className="flex border border-border" role="navigation" aria-label={label}>
-      {links.map((link, index) => (
+    <div className="flex items-baseline gap-2 text-[0.9375rem]" role="navigation" aria-label={label}>
+      {links.map((link) => (
         <a
           key={link.code}
+          lang={link.code === 'de-de' ? 'de' : 'en'}
           className={cn(
-            'flex items-center justify-center px-2 py-1.5 font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:text-primary',
-            index !== links.length - 1 && 'border-r border-border',
-            link.active && 'bg-surface text-primary'
+            'px-0.5 no-underline transition-colors',
+            link.active ? 'pencil-link text-foreground' : 'text-muted-foreground hover:text-primary'
           )}
           href={link.href}
           data-lang-link

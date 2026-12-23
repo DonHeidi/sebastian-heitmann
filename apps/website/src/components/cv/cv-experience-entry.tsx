@@ -16,7 +16,7 @@ export function CvExperienceEntry({ entry }: CvExperienceEntryProps) {
           {entry.company}
         </span>
       ) : null}
-      <p className="cv-entry__description mb-2 max-w-[680px] font-sans text-[16px] leading-[1.6] font-light text-text-tertiary">
+      <p className="cv-entry__description mb-2 max-w-[680px] font-sans text-[16px] leading-[1.6] text-text-tertiary">
         {entry.description}
       </p>
       {entry.highlights?.length ? (

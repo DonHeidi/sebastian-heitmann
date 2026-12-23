@@ -164,6 +164,11 @@ export const enUs: Strings = {
     label: 'Writing',
     viewAllLabel: 'All articles',
   },
+  articlesIndex: {
+    title: 'Articles',
+    metaTitle: 'Articles \u2014 Sebastian Heitmann',
+    servicesLabel: 'About services',
+  },
   categories: {
     'solopreneurship-career': 'Solopreneurship & Career',
     'leadership-management': 'Leadership & Management',

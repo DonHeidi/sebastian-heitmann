@@ -125,6 +125,11 @@ export interface Strings {
     label: string;
     viewAllLabel: string;
   };
+  articlesIndex: {
+    title: string;
+    metaTitle: string;
+    servicesLabel: string;
+  };
   categories: {
     'solopreneurship-career': string;
     'leadership-management': string;
